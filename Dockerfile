@@ -1,7 +1,7 @@
 # -------------------------
 # Builder stage
 # -------------------------
-FROM cgr.dev/chainguard/python:latest-dev@sha256:f8b4cd20784300dbe04b94714fe548015c693b9a7c3d63501bcccbe5eaef0ae3 AS builder
+FROM cgr.dev/chainguard/python:latest-dev@sha256:d3a936559d7eb2e065acf7922094f2e256655cd72876527ed9603ee7398f3626 AS builder
 WORKDIR /app
 
 RUN python -m venv /app/venv
@@ -26,7 +26,7 @@ COPY noisy.py .
 # -------------------------
 # Final runtime stage
 # -------------------------
-FROM cgr.dev/chainguard/python:latest@sha256:132d5a4bcae283946e429b5f727acd8e13188c56d8cc0dc86a9c4e4c7be50797
+FROM cgr.dev/chainguard/python:latest@sha256:f6d8571ccb3fb485211881399211d4d510cfc885d63950fc1400bc7d1b905685
 WORKDIR /app
 
 COPY --from=builder /app/venv /app/venv
